@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% extends 'noteapp/base.html' %}
+    <title>{% block title %}Dashboard{% endblock %}</title>
+</head>
+<body>
+    {% block content %}
+    <div class="container mt-4">
+        <div>
+        {% for  note in notes %}
+        <h3>{{note.title}}</h3>
+        <p>{{note.content}}</P>
+        <span>{{note.date_created}}</span>
+        {% empty %}
+        <h4>No Notes Added yet..</h4>
+        {% endfor %}
+        </div>
+        
+        <div>
+            <p class="mt-3">Do you want to create a note?</p>
+        <a href="{% url 'createnote' %}">Add a note..</a>
+        </div>
+    </div>
+    {% endblock %}
+</body>
+</html>
